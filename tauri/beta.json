@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0-beta.2",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTazBvVU5pQjF2SGh3UC9QVTE4WlRicTBlV0NVV3kzU1piUDVGUGRDNGVhRHNqakNLeGhVSTFzazNxSlExMXNqNXZNTnhGK2FJTy9Xb1hETFYvRkhaQ25RbktOV1h2TEFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjY1NDQwCWZpbGU6RG9rYS1UYXVyaS0yLjAuMC1iZXRhLjItd2luZG93cy14ODZfNjQuZXhlCXZlcnNpb246Mi4wLjAtYmV0YS4yCnJLcnZXVnRzbHdGVTN1RitaRGwyNGF1SmsyTHRYeWg4ajRlQ25CT01vTHBuL1JBZFdCN1FRcmpkamxpOStIWWpKWGVLeTdjZ2Yzd0ZZWjRjRytlaUFRPT0K",
+      "url": "https://github.com/babikov/doka-site/releases/download/v2.0.0-beta.2/Doka-Tauri-2.0.0-beta.2-windows-x86_64.exe"
+    }
+  }
+}
