@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "platforms": {
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTazBvVU5pQjF2SG1hbTg2V2p2NU5lVHZ5bWNWQitPNEx6R0JsZmRORXREMDNTWnFOeXlrNEFnQ2lzSXgwU0luQVlSVXJteFp2R1AzaitYcWxpYTJGRWZpR0pGelUwNkFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTQzMTY0CWZpbGU6RG9rYS0yLjAuMC1kYXJ3aW4tYWFyY2g2NC5kbWcJdmVyc2lvbjoyLjAuMAoyL1pkUlVoR2ZJY0ovZVZJb3h5d3Zaam5Qa21WNlJzNExOMHIvR1dqY1dJKyt5akhwRHJ2T0drcFdZa292Q3VPNGF1dGdPQXR1RUJsRzdsOVJRNXlEdz09Cg==",
+      "url": "https://github.com/babikov/doka-site/releases/download/v2.0.0/Doka-2.0.0-darwin-aarch64.dmg"
+    },
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTazBvVU5pQjF2SGxSTlNrUFNWRGpXK29HaUo2NGJoT0d2MmVEYmRZeDloUk9Zc3lmMncvV2pIYngrb2FBckdVVUhHVTR0VTFocjVqODhkV2VRbkNpZmE2ZHg1SmtPS3dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTQzMTY4CWZpbGU6RG9rYS0yLjAuMC13aW5kb3dzLXg4Nl82NC5leGUJdmVyc2lvbjoyLjAuMApheG4rUFV6V1RPdUJOMklmaTRaajgwcVlIZXRQN3Z3K2NNcExpYXA4MTZzQitOcW9zNXRqc2w1M2Z1L3FkUkQxNllrQVZGRmJRL3Vsako5Q1d4Q0tCUT09Cg==",
+      "url": "https://github.com/babikov/doka-site/releases/download/v2.0.0/Doka-2.0.0-windows-x86_64.exe"
+    },
+    "linux-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTazBvVU5pQjF2SHZnSzVOU0VSOVRMczRVUEFUdU1hM0V0ODFGVUVFc1p3Zzkwc3RiUjBBd0hPSTFmTU9LZlFOajZkRHdzbmdtOVVMU1UrdnNDTzdIdmF5QzdxeUYwcnc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTQzMTcyCWZpbGU6RG9rYS0yLjAuMC1saW51eC14ODZfNjQuZGViCXZlcnNpb246Mi4wLjAKa1VaY2NiVEVtTEVCSmJzVUthclZoM2xpdWdoeXVlUGJVYlJlM1JQamRoSlpuaWJXUlJOUHh3akNpSXFDTlBheHJvaU1oV245UnE0T0hzTUVScHFQRHc9PQo=",
+      "url": "https://github.com/babikov/doka-site/releases/download/v2.0.0/Doka-2.0.0-linux-x86_64.deb"
+    }
+  }
+}
