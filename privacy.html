@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Политика конфиденциальности — Дока</title>
+  <meta name="description" content="Как Дока 2 обрабатывает запросы в облаке, что остаётся на компьютере в Доке Classic и какие данные собирает сайт. Как связаться с оператором."/>
+  <link rel="canonical" href="https://dokaai.ru/privacy"/>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&family=Geologica:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080808;
+      --bg2: #0f0f0f;
+      --bg3: #161616;
+      --border: #1e1e1e;
+      --border2: #2a2a2a;
+      --text: #e8e6e0;
+      --text2: #7a7870;
+      --text3: #3a3836;
+      --accent: #d4ff00;
+      --accent2: #b8e000;
+      --accent-dim: rgba(212,255,0,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Geologica', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8,8,8,0.9);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+
+    .nav-download {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #000;
+      background: var(--accent);
+      padding: 8px 20px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .nav-download:hover { background: var(--accent2); transform: translateY(-1px); }
+
+    main {
+      max-width: 768px;
+      margin: 0 auto;
+      padding: 120px 24px 80px;
+    }
+
+    .page-label {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+
+    h1 {
+      font: 300 clamp(17px, 5.2vw, 40px)/1.2 'Unbounded', sans-serif;
+      letter-spacing: -0.025em;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+      margin-bottom: 12px;
+    }
+
+    time { font-size: 13px; color: #aaa99f; }
+    .subtitle { font-size: 16px; margin-top: 24px; }
+    .operator { margin: 12px 0 32px; color: #bdbdb5; }
+    main a { color: var(--accent); text-underline-offset: 4px; }
+    main a:hover { color: var(--accent2); }
+
+    main section {
+      border-top: 1px solid var(--border2);
+      scroll-margin-top: 96px;
+      padding: 28px 0;
+      color: #bdbdb5;
+      line-height: 1.625;
+    }
+    main section p { margin-top: 12px; }
+    main h2 {
+      color: var(--text);
+      font: 400 clamp(17px, 3vw, 22px)/1.375 'Unbounded', sans-serif;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 48px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #aaa99f;
+    }
+
+    .footer-logo {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: #aaa99f;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 640px) {
+      nav { padding: 16px 20px; }
+      main { padding: 100px 20px 60px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+  <link rel="stylesheet" href="/cookie-notice.css"/>
+  <script defer src="/cookie-notice.js"></script>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">Дока</a>
+  <a href="https://doka-ai.ru/download" class="nav-download">Скачать</a>
+</nav>
+
+<main>
+  <p class="page-label">Правовая информация</p>
+  <h1>Политика конфиденциальности</h1>
+  <time datetime="2026-12-24">Редакция от 24 декабря 2026 года</time>
+  <p class="subtitle">Дока 2 работает только через Doka Cloud. В Доке Classic можно запускать модель на компьютере без интернета. Эта политика объясняет, какие данные обрабатываются при работе с приложениями и посещении сайта dokaai.ru.</p>
+  <p class="operator">Оператор персональных данных — Бабиков Илья Владимирович, ИНН 026616351874. <a href="mailto:ilya.babikov@gmail.com">ilya.babikov@gmail.com</a></p>
+
+  <section id="cloud">
+    <h2>Дока 2 и облачная обработка</h2>
+    <p>История чатов хранится на компьютере. Чтобы сформировать ответ, приложение отправляет в Doka Cloud ваше сообщение, нужный контекст переписки, содержимое вложений и результаты работы инструментов. Это могут быть фрагменты документов, изображения и кадры видео.</p>
+    <p>Если вы разрешили Доке прочитать файл, его содержимое может попасть в запрос и без ручного прикрепления. В обработке запроса может участвовать поставщик модели, которую использует Doka Cloud. Перед отправкой убедитесь, что эти данные можно передавать в облако.</p>
+  </section>
+
+  <section id="classic">
+    <h2>Дока Classic и локальные модели</h2>
+    <p>Когда вы выбираете локальную модель, она обрабатывает запрос на вашем компьютере. После загрузки модели для такого ответа интернет не нужен.</p>
+    <p>Если выбрать облачную модель или подключить внешний API, запрос и его контекст получит выбранный сервис. Веб-поиск и удалённые инструменты, включая MCP-серверы, могут передавать данные внешним сервисам. К таким данным применяются правила соответствующего сервиса.</p>
+  </section>
+
+  <section id="account">
+    <h2>Учётная запись и оплата Doka Cloud</h2>
+    <p>Для регистрации и входа сервис использует адрес электронной почты. При пробном доступе без регистрации технический идентификатор устройства помогает учитывать лимит запросов. Для учёта использования и защиты сервиса обрабатываются IP-адрес, дата и время запросов, количество обработанных токенов.</p>
+    <p>При оплате платёжный сервис получает реквизиты карты. Оператор получает сумму и идентификатор платежа для учёта оплаты.</p>
+  </section>
+
+  <section id="telemetry">
+    <h2>Техническая статистика приложения</h2>
+    <p>Обе версии могут подключаться к сети для проверки обновлений и отправки телеметрии. Для выявления ошибок и улучшения приложения используются идентификаторы установки и сеанса, версия приложения, операционная система, сведения о запусках, работе функций и ошибках.</p>
+    <p>В Доке 2 откройте «Настройки» → «О Доке», в Classic — «О программе». Снимите флажок «Включить телеметрию». Это остановит отправку статистики приложения. Для ответа в Доке 2 по-прежнему потребуется передать запрос в облако.</p>
+    <p><a href="/security">Как проверить локальный режим и отключить телеметрию</a></p>
+  </section>
+
+  <section id="website">
+    <h2>Сайт и файлы cookie</h2>
+    <p>Сайт dokaai.ru размещён на GitHub Pages. Для безопасности GitHub регистрирует IP-адреса посетителей. При загрузке шрифтов из Google Fonts и счётчика скачиваний с GitHub браузер передаёт этим сервисам IP-адрес и сведения о браузере.</p>
+    <p>На главной странице мы используем Яндекс Метрику с Вебвизором, чтобы понимать, как посетители пользуются сайтом. Метрика может использовать cookie и собирать сведения об устройстве, источнике перехода, просмотрах и кликах. Вебвизор может записывать действия на странице.</p>
+    <p>Кнопка «Понятно» закрывает уведомление о cookie. Браузер сохраняет отметку об этом в локальном хранилище. Кнопка не меняет работу аналитики. Ограничить или удалить cookie и данные сайта можно в настройках браузера.</p>
+  </section>
+
+  <section id="requests">
+    <h2>Обращения и заявки</h2>
+    <p>Если вы пишете по электронной почте, мы получаем ваш адрес, текст письма и вложения. Мы используем их, чтобы ответить вам. Не присылайте пароли, ключи доступа и документы, которые не нужны для ответа.</p>
+    <p>Форма заявки для бизнеса находится на сайте doka-ai.ru. Условия обработки заявки описаны в политике этого сайта.</p>
+    <p><a href="https://doka-ai.ru/privacy#requests">Как обрабатываются заявки на doka-ai.ru</a></p>
+  </section>
+
+  <section id="retention">
+    <h2>Основания и сроки обработки</h2>
+    <p>Мы обрабатываем данные, когда это необходимо для заключения договора по вашей инициативе, исполнения договора или выполнения требований закона. В других случаях основанием может быть ваше согласие или другое предусмотренное законом основание.</p>
+    <p>Срок обработки обращений и технической статистики определяется целью их сбора. Когда цель достигнута, данные подлежат удалению или обезличиванию, если нет другого законного основания для хранения.</p>
+    <p>Согласно политике Doka Cloud, общий срок хранения данных сервиса включает время использования сервиса и три года после последней активности. Закон может требовать более длительного хранения. Этот срок не определяет, как долго вы храните чаты и файлы на своём компьютере.</p>
+    <p><a href="https://cloud.dokaai.ru/privacy">Политика обработки данных Doka Cloud</a></p>
+  </section>
+
+  <section id="contact">
+    <h2>Ваши права и контакты</h2>
+    <p>Вы можете запросить сведения об обработке ваших данных, попросить уточнить, заблокировать или удалить их в предусмотренных законом случаях. Если обработка основана на согласии, вы можете его отозвать.</p>
+    <p>Напишите оператору и укажите, о каком сайте, приложении или обращении идёт речь. Действующая редакция политики публикуется на этой странице.</p>
+    <p><a href="mailto:ilya.babikov@gmail.com">ilya.babikov@gmail.com</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">Дока</div>
+  <div>Твой агент на компьютере</div>
+  <div class="footer-links">
+    <a href="/">Главная</a>
+    <a href="/security">Безопасность</a>
+    <a href="mailto:ilya.babikov@gmail.com">Обратная связь</a>
+  </div>
+</footer>
+
+</body>
+</html>
