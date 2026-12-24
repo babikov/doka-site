@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Безопасность — Дока</title>
-  <meta name="description" content="Как Дока работает с твоими данными. Без серверов, всё локально."/>
+  <title>Безопасность данных в Доке 2 и Доке Classic</title>
+  <meta name="description" content="Дока 2 обрабатывает запросы только в облаке. Дока Classic запускает модели на компьютере. Какие данные уходят в сеть и как настроить локальную работу."/>
   <link rel="canonical" href="https://dokaai.ru/security"/>
   <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="any"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -86,7 +86,7 @@
     .nav-download:hover { background: var(--accent2); transform: translateY(-1px); }
 
     main {
-      max-width: 720px;
+      max-width: 768px;
       margin: 0 auto;
       padding: 120px 24px 80px;
     }
@@ -102,78 +102,65 @@
     }
 
     h1 {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(28px, 5vw, 42px);
-      font-weight: 600;
-      line-height: 1.2;
-      margin-bottom: 16px;
+      font: 300 clamp(28px, 5vw, 48px)/1.16 'Unbounded', sans-serif;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      margin-bottom: 20px;
     }
 
     .subtitle {
-      color: var(--text2);
+      max-width: 672px;
+      color: #c4c4bd;
       font-size: 16px;
-      margin-bottom: 64px;
-      max-width: 520px;
+      line-height: 1.625;
+    }
+
+    main section {
+      color: #bdbdb5;
+      line-height: 1.625;
+    }
+
+    main h2 {
+      color: var(--text);
+      font: 400 clamp(18px, 3vw, 22px)/1.375 'Unbounded', sans-serif;
+    }
+
+    .editions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 36px 0;
+    }
+    .editions section {
+      padding: 24px;
+      border: 1px solid var(--border2);
+      border-radius: 16px;
+      background: var(--bg2);
+    }
+    .editions h2 {
+      margin: 12px 0 8px;
+      font-size: 21px;
+    }
+    .mode {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: 13px;
     }
 
     .qa {
-      border-top: 1px solid var(--border);
-      padding: 40px 0;
+      border-top: 1px solid var(--border2);
+      padding: 32px 0;
     }
-    .qa:last-of-type {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .qa-q {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 15px;
-      font-weight: 400;
+    .qa > * + * { margin-top: 12px; }
+    .qa ul { padding-left: 20px; }
+    .qa li + li { margin-top: 8px; }
+    .qa li::marker { color: var(--accent); }
+    .qa .note {
+      border-left: 2px solid var(--accent);
+      padding-left: 16px;
       color: var(--text);
-      margin-bottom: 16px;
-    }
-
-    .qa-a {
-      color: var(--text2);
-      font-size: 15px;
-      line-height: 1.75;
-    }
-
-    .qa-a p + p { margin-top: 12px; }
-
-    .qa-a code {
-      font-family: 'SF Mono', 'Fira Code', monospace;
-      font-size: 13px;
-      background: var(--bg3);
-      border: 1px solid var(--border2);
-      border-radius: 4px;
-      padding: 2px 6px;
-      color: var(--text);
-    }
-
-    .warning {
-      margin-top: 16px;
-      padding: 16px 20px;
-      background: rgba(212,255,0,0.04);
-      border: 1px solid rgba(212,255,0,0.12);
-      border-radius: 6px;
-      font-size: 14px;
-      color: var(--text2);
-    }
-    .warning strong { color: var(--text); }
-
-    .badge-none {
-      display: inline-block;
-      font-family: 'Unbounded', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-dim);
-      border: 1px solid rgba(212,255,0,0.2);
-      border-radius: 4px;
-      padding: 3px 8px;
-      margin-left: 10px;
-      vertical-align: middle;
     }
 
     footer {
@@ -209,6 +196,8 @@
     @media (max-width: 640px) {
       nav { padding: 16px 20px; }
       main { padding: 100px 20px 60px; }
+      .editions { grid-template-columns: 1fr; margin: 28px 0; }
+      .editions section { padding: 20px; }
       footer { flex-direction: column; gap: 12px; text-align: center; }
       .footer-links { flex-wrap: wrap; justify-content: center; }
     }
@@ -225,61 +214,65 @@
 
 <main>
   <p class="page-label">Безопасность</p>
-  <h1>Что происходит с твоими данными</h1>
-  <p class="subtitle">Прямые ответы на вопросы, которые задают разработчики перед скачиванием.</p>
+  <h1>Где Дока обрабатывает твои данные</h1>
+  <p class="subtitle">Если документ нельзя передавать в облако, выбери в Доке Classic локальную модель и отключи внешние сервисы.</p>
 
-  <div class="qa">
-    <p class="qa-q">Что приложение делает с моими данными?</p>
-    <div class="qa-a">
-      <p>Всё работает локально. По умолчанию языковая модель загружается прямо в процесс приложения — GGUF-файл лежит у тебя на диске, запросы никуда не уходят.</p>
-      <p>Серверов Доки не существует — некуда отправлять данные. Это не маркетинговая фраза: у приложения нет бэкенда, нет облака, нет аккаунтов.</p>
-    </div>
+  <div class="editions">
+    <section>
+      <p class="mode">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 19a6.5 6.5 0 1 1 6.2-9A4.6 4.6 0 1 1 17 19Z"/></svg>
+        Только в облаке
+      </p>
+      <h2>Дока 2</h2>
+      <p>Запросы обрабатывает Doka Cloud. Для работы с текстом, изображениями и видео нужен интернет. Локального режима нет.</p>
+    </section>
+    <section>
+      <p class="mode">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>
+        На компьютере
+      </p>
+      <h2>Дока Classic</h2>
+      <p>Локальная модель обрабатывает запросы на твоём компьютере. После загрузки модели можно работать без интернета.</p>
+    </section>
   </div>
 
-  <div class="qa">
-    <p class="qa-q">Какие данные собираются?</p>
-    <div class="qa-a">
-      <p><strong style="color:var(--text)">Приложение</strong> — у Доки нет серверов и аккаунтов. Содержимое твоих сообщений, файлы и запросы к локальной модели остаются на устройстве — им просто некуда уходить.</p>
-      <p><strong style="color:var(--text)">Этот сайт</strong> — использует Яндекс Метрику. Метрика собирает стандартную веб-аналитику: страницы, источники трафика, клики, записи сессий. Данные обрабатываются по <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener" style="color:var(--text2);text-decoration:underline;text-underline-offset:3px">политике Яндекса</a>. Если это неприемлемо — блокируй через uBlock Origin или аналог.</p>
-    </div>
-  </div>
+  <section class="qa">
+    <h2>Что получает Doka Cloud?</h2>
+    <p>В Доке 2 история чатов хранится на компьютере. Для ответа приложение отправляет в Doka Cloud твоё сообщение, нужную часть переписки, содержимое вложений и результаты работы инструментов.</p>
+    <p>Например, если попросить Доку 2 найти срок оплаты в договоре, в облако попадёт и текст договора. Прежде чем прикрепить файл, убедись, что его можно передавать в облако.</p>
+  </section>
 
-  <div class="qa">
-    <p class="qa-q">Какие разрешения запрашивает приложение?</p>
-    <div class="qa-a">
-      <p><strong style="color:var(--text)">Файловая система</strong> — только к папке, которую ты явно выбираешь через диалог «Папка агента». Дока не сканирует диск самостоятельно.</p>
-      <p><strong style="color:var(--text)">Сеть</strong> — для обращения к языковой модели.
-      <p><strong style="color:var(--text)">Браузер</strong> — только с твоего явного подтверждения в диалоге. Без согласия браузер не запускается.</p>
-      <p><strong style="color:var(--text)">Терминал</strong> — выполнение команд тоже требует подтверждения в диалоге. Можно запомнить разрешение на текущий сеанс, при следующем запуске снова спросит.</p>
-    </div>
-  </div>
+  <section class="qa">
+    <h2>Когда Classic подключается к сети?</h2>
+    <p>Для ответа локальной модели сеть не нужна. Приложение может обращаться к сети для загрузки моделей, проверки обновлений и отправки технической статистики.</p>
+    <p>Если в Classic выбрать облачную модель или подключить внешний API, запрос и его контекст получит выбранный сервис. Обработка данных зависит от правил этого сервиса.</p>
+  </section>
 
-  <div class="qa">
-    <p class="qa-q">Почему код закрытый?</p>
-    <div class="qa-a">
-      <p>Коммерческая разработка — это честный ответ.</p>
-      <p>При этом закрытый код не означает «верь на слово». Все сетевые запросы приложения проверяемы в реальном времени: открой <code>Charles Proxy</code>, <code>Wireshark</code> или встроенный DevTools Electron — увидишь только запросы к выбранному тобой провайдеру моделей.</p>
-    </div>
-  </div>
+  <section class="qa">
+    <h2>Как ограничить доступ к файлам?</h2>
+    <p>Создай отдельную рабочую папку и положи в неё только нужные файлы. Проверяй, к каким папкам ты даёшь доступ и какие действия разрешаешь в браузере и терминале.</p>
+    <p>Веб-поиск и подключённые инструменты, в том числе удалённые MCP-серверы, могут передавать данные внешним сервисам даже при работе с локальной моделью.</p>
+  </section>
 
-  <div class="qa">
-    <p class="qa-q">Можно подключить облачный AI — ChatGPT, Claude, GigaChat?</p>
-    <div class="qa-a">
-      <p>Да. Дока поддерживает любой OpenAI-совместимый API (OpenAI, Anthropic через прокси, Mistral, локальный Ollama, LM Studio и любой сервер с <code>/chat/completions</code>) и MCP-серверы. Ключ API вводишь ты сам — он хранится на твоём устройстве и передаётся только в момент запроса напрямую к выбранному провайдеру.</p>
-      <div class="warning">
-        <strong>Важно про облачные модели:</strong> при использовании стороннего API (OpenAI, Anthropic, Сбер и др.) твои запросы и данные обрабатываются по политике конфиденциальности этого провайдера. Дока работает только как интерфейс — данные идут напрямую от тебя к провайдеру, не через какие-либо серверы Доки.
-      </div>
-    </div>
-  </div>
+  <section class="qa">
+    <h2>Как отключить телеметрию?</h2>
+    <p>В обеих версиях можно отключить отправку технической статистики. Она включает идентификатор установки, версию приложения, операционную систему и сведения о запусках и ошибках.</p>
+    <ul>
+      <li>В Доке 2 открой «Настройки» → «О Доке» и сними флажок «Включить телеметрию».</li>
+      <li>В Classic открой «О программе» и сними флажок «Включить телеметрию».</li>
+    </ul>
+    <p class="note">Даже с выключенной телеметрией Дока 2 отправляет запросы в Doka Cloud.</p>
+  </section>
 
-  <div class="qa">
-    <p class="qa-q">Как проверить самому?</p>
-    <div class="qa-a">
-      <p>Три инструмента, которые покажут весь трафик приложения:</p>
-      <p><code>Charles Proxy</code> — GUI, удобен для macOS и Windows, показывает запросы в реальном времени.</p>
-      <p><code>Wireshark</code> — более низкоуровневый, фильтруй по порту или хосту.</p>
-    </div>
-  </div>
+  <section class="qa">
+    <h2>Как проверить работу без интернета?</h2>
+    <p>Скачай и выбери локальную модель в Classic. Отключи интернет, открой новый чат и попроси модель кратко пересказать тестовый текст. Для такой задачи не нужны поиск и внешние инструменты.</p>
+  </section>
+
+  <section class="qa">
+    <h2>Какие данные получает сайт?</h2>
+    <p>На главной странице dokaai.ru подключена Яндекс Метрика с Вебвизором. Для статистики посещений используются cookie. Метрика учитывает источники переходов, просмотры и клики. Вебвизор может записывать действия на странице. Настройки телеметрии в приложении на эту статистику не влияют.</p>
+  </section>
 </main>
 
 <footer>
@@ -287,7 +280,7 @@
   <div>Твой агент на компьютере</div>
   <div class="footer-links">
     <a href="/">Главная</a>
-    <a href="https://github.com/babikov" target="_blank" rel="noopener">Автор</a>
+    <a href="https://doka-ai.ru/business">Для бизнеса</a>
     <a href="mailto:ilya.babikov@gmail.com">Обратная связь</a>
   </div>
 </footer>
