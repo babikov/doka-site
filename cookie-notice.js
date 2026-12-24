@@ -21,7 +21,10 @@
       <path d="M7.5 9h.01M12.5 12h.01M8.5 15.5h.01M15.5 16.5h.01"
             stroke-width="2.5" stroke-linecap="round"/>
     </svg>
-    <p>Мы используем файлы cookie для статистики посещений.</p>
+    <div>
+      <p>Мы используем файлы cookie для статистики посещений.</p>
+      <a href="/privacy#website" target="_blank" rel="noopener">Политика конфиденциальности</a>
+    </div>
     <button type="button">Понятно</button>
   `
 

@@ -22,6 +22,18 @@
   flex-shrink: 0;
 }
 
+.cookie-notice a {
+  display: block;
+  width: fit-content;
+  margin-top: 4px;
+  color: var(--accent);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cookie-notice a:hover { color: var(--accent2); }
+
 .cookie-notice button {
   margin-left: auto;
   min-height: 44px;
@@ -37,6 +49,7 @@
 }
 
 .cookie-notice button:hover { background: var(--accent2); }
+.cookie-notice a:focus-visible,
 .cookie-notice button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
